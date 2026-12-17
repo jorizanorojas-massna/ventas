@@ -7,11 +7,18 @@
 <input id="cantidad" type="number" placeholder="Cantidad">
 <button onclick="calcular()">Calcular</button>
 <p id="salida"></p>
+<ul id="lista"></ul>
 <script>
 function calcular() {
-  let p = document.getElementById("precio").value;
-  let c = document.getElementById("cantidad").value;
-  document.getElementById("salida").textContent = "Total: S/ " + (p*c).toFixed(2);
+  let p = parseFloat(document.getElementById("precio").value);
+  let c = parseFloat(document.getElementById("cantidad").value);
+  let sub = p * c;
+  let igv = sub * 0.18;
+  let total = sub + igv;
+  document.getElementById("salida").textContent = "Subtotal: S/ " + sub.toFixed(2) + " | IGV: S/ " + igv.toFixed(2) + " | Total: S/ " + total.toFixed(2);
+  let li = document.createElement("li");
+  li.textContent = "Precio " + p + " x " + c + " = Total S/ " + total.toFixed(2);
+  document.getElementById("lista").appendChild(li);
 }
 </script>
 </body>
