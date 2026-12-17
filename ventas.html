@@ -4,12 +4,14 @@
 <body>
 <h2>ventas</h2>
 <input id="precio" type="number" placeholder="Precio">
-<button onclick="mostrar()">ver</button>
+<input id="cantidad" type="number" placeholder="Cantidad">
+<button onclick="calcular()">Calcular</button>
 <p id="salida"></p>
 <script>
-function mostrar() {
-  let p = document.getElementById("precio");
-  document.getElementById("salida").textContent = "Precio: S/ " + p.value;
+function calcular() {
+  let p = document.getElementById("precio").value;
+  let c = document.getElementById("cantidad").value;
+  document.getElementById("salida").textContent = "Total: S/ " + (p*c).toFixed(2);
 }
 </script>
 </body>
